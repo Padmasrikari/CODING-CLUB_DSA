@@ -1,16 +1,16 @@
 class Solution {
 public:
-    int reverse(int x) {
-        int r =0,d=0;
-        while(x!=0){
-            d=x%10;
-            if(r<INT_MIN/10||r>INT_MAX/10) return 0;
-            r=r*10+d;
-            x/=10;
-        }
-        return r;
-    }
     bool isPalindrome(int x) {
-        return ((x==reverse(x)&&x>0)||(x<10&&x>=0))?true:false;
+        if (x < 0 || (x % 10 == 0 && x != 0))
+            return false;
+
+        int r = 0;
+
+        while (x > r) {
+            r = r * 10 + x % 10;
+            x /= 10;
+        }
+
+        return x == r || x == r / 10;
     }
 };
