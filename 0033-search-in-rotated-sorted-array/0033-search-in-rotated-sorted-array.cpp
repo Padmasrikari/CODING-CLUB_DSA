@@ -1,21 +1,17 @@
 class Solution {
 public:
     int search(vector<int>& nums, int target) {
-        int l = 0, r = nums.size() - 1;
-        while (l <= r) {
-            int m = l + (r - l) / 2;
-            if (nums[m] == target) return m;
-
-            if (nums[l] <= nums[m]) { // left half sorted
-                if (nums[l] <= target && target < nums[m])
-                    r = m - 1;
-                else
-                    l = m + 1;
-            } else { // right half sorted
-                if (nums[m] < target && target <= nums[r])
-                    l = m + 1;
-                else
-                    r = m - 1;
+        int st=0,end=nums.size()-1;
+        while(st<=end){
+            int mid=st+(end-st)/2;
+            if(nums[mid]==target) return mid;
+            if(nums[mid]>=nums[st]){
+                if(target>=nums[st]&&target<nums[mid]) end=mid-1;
+                else st=mid+1;
+            }
+            else{
+                if(target>nums[mid]&&target<=nums[end]) st=mid+1;
+                else end=mid-1;
             }
         }
         return -1;
